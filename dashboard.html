@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Threat Detection Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        /* Custom modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #1a202c; /* dark-mode background */
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            text-align: center;
+        }
+        /* Log list animation */
+        #log-list li {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Visual elements animation */
+        #threat-shield {
+            transition: transform 0.3s ease-out, color 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white p-4 md:p-8">
+
+    <!-- Modal for alerts -->
+    <div id="alert-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title" class="text-2xl font-bold mb-4"></h2>
+            <p id="modal-message" class="mb-6"></p>
+            <button onclick="hideModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <header class="flex justify-between items-center mb-8 flex-wrap gap-4">
+        <div class="flex items-center gap-4">
+            <!-- SVG Logo for Cyber Security -->
+            <svg class="h-12 w-12 text-blue-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 002 12c0 2.21 1.258 4.142 3.093 5.183A11.955 11.955 0 0112 21.056c2.593 0 5.064-.99 6.907-2.768A12.01 12.01 0 0022 12c0-3.078-1.474-5.877-3.882-7.816z"></path>
+            </svg>
+            <h1 class="text-2xl md:text-3xl font-extrabold text-white">Cyber Threat Detection</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                <i class="fas fa-lock"></i>
+                <span class="font-semibold">Back to Login</span>
+            </a>
+            <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 transition-colors">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Visual & Status Section -->
+        <section class="lg:col-span-2 bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col items-center justify-center">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 text-gray-300">Threat Simulation</h2>
+            <div class="flex items-center justify-center w-full gap-8 md:gap-12 lg:gap-20">
+                <div class="text-center">
+                    <i class="fas fa-user-secret text-4xl md:text-6xl text-red-500 animate-pulse"></i>
+                    <p class="mt-2 text-lg font-semibold text-gray-400">Attacker</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-chevron-right text-3xl md:text-5xl text-gray-600 mb-2"></i>
+                    <i class="fas fa-chevron-right text-3xl md:text-5xl text-gray-600"></i>
+                </div>
+                <div class="text-center relative">
+                    <i id="threat-shield" class="fas fa-shield-alt text-6xl md:text-8xl text-green-500 transition-all duration-300 ease-in-out"></i>
+                    <p class="mt-2 text-lg font-semibold text-gray-400">Target</p>
+                </div>
+            </div>
+
+            <div class="mt-10 w-full grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 text-center">
+                <div class="bg-gray-700 p-4 rounded-lg shadow-inner">
+                    <p class="text-sm font-medium text-gray-400">Total Attempts</p>
+                    <p id="attempts" class="text-2xl font-bold text-gray-100">0</p>
+                </div>
+                <div class="bg-gray-700 p-4 rounded-lg shadow-inner">
+                    <p class="text-sm font-medium text-gray-400">Blocked</p>
+                    <p id="blocked" class="text-2xl font-bold text-green-400">0</p>
+                </div>
+                <div class="bg-gray-700 p-4 rounded-lg shadow-inner">
+                    <p class="text-sm font-medium text-gray-400">Breached</p>
+                    <p id="breached" class="text-2xl font-bold text-red-400">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Log Console & Controls -->
+        <section class="bg-gray-800 p-6 rounded-2xl shadow-lg flex flex-col lg:col-span-1">
+            <h2 class="text-xl md:text-2xl font-bold mb-4 text-gray-300">Event Log</h2>
+            <div class="flex-grow bg-gray-900 p-4 rounded-lg overflow-y-scroll max-h-[400px]">
+                <ul id="log-list" class="space-y-2">
+                    <!-- Logs will be inserted here by JavaScript -->
+                </ul>
+            </div>
+            <div id="controls" class="mt-6 grid grid-cols-2 gap-4">
+                <button onclick="startAttack()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                    Start Attack
+                </button>
+                <button onclick="stopAttack()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                    Stop Attack
+                </button>
+                <button onclick="clearLog()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                    Clear Logs
+                </button>
+                <button onclick="exportLogs()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                    Export Logs
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio for alerts -->
+    <audio id="alert-sound" src="alert.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

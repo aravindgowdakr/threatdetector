@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login - Cyber Shield</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-..." crossorigin="anonymous" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1f2937, #0d1a29);
+        }
+        /* Custom modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #1a202c; /* dark-mode background */
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center min-h-screen p-4">
+
+    <!-- Modal for alerts -->
+    <div id="alert-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title" class="text-2xl font-bold mb-4"></h2>
+            <p id="modal-message" class="mb-6"></p>
+            <button onclick="hideModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="bg-gray-800 p-8 md:p-12 rounded-3xl shadow-2xl w-full max-w-md border border-blue-500/20 backdrop-blur-sm">
+        <header class="flex flex-col items-center mb-8">
+            <!-- SVG Logo for Cyber Security with added animation -->
+            <svg class="h-24 w-24 text-blue-400 mb-4 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 002 12c0 2.21 1.258 4.142 3.093 5.183A11.955 11.955 0 0112 21.056c2.593 0 5.064-.99 6.907-2.768A12.01 12.01 0 0022 12c0-3.078-1.474-5.877-3.882-7.816z"></path>
+            </svg>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white text-center tracking-wide">Cyber Shield</h1>
+            <p class="text-sm text-gray-400 mt-2">Secure Authentication Portal</p>
+        </header>
+
+        <main>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-400 mb-2">Username</label>
+                    <input type="text" id="username" name="username" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-400 mb-2">Password</label>
+                    <input type="password" id="password" name="password" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold text-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105 shadow-lg">
+                    Login
+                </button>
+            </form>
+
+            <div class="mt-8 text-center space-y-4">
+                <button onclick="simulateBruteForce()" class="w-full bg-red-600 text-white py-3 rounded-xl font-bold text-lg hover:bg-red-700 transition duration-300 transform hover:scale-105 shadow-lg">
+                    Simulate Brute Force Attack
+                </button>
+                <a href="dashboard.html" class="block text-gray-400 hover:text-white transition-colors duration-200">
+                    <span class="font-semibold">Go to Threat Dashboard</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Audio for alerts -->
+    <audio id="alert-sound" src="alert.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+
+</body>
+</html>
